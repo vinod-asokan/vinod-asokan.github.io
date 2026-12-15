@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Assisted Engineering — Vinod Asokan</title>
+<meta name="description" content="How Vinod Asokan uses AI in XR and simulation engineering: custom Unreal and Unity AI tools, MCP servers, spec-driven development and AI pipelines.">
+<meta property="og:title" content="AI-Assisted Engineering — Vinod Asokan">
+<meta property="og:image" content="https://vinod-asokan.github.io/og-image.png">
+<style>
+:root{
+  --bg:#0b0f17; --panel:#121826; --line:#1f2a3d; --text:#e6ebf3; --muted:#9aa6b8;
+  --accent:#4fd1c5; --accent2:#7c9cff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(11,15,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .logo{font-weight:700;letter-spacing:.5px;color:var(--text)}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:.92rem}
+nav ul a:hover{color:var(--text);text-decoration:none}
+header{padding:96px 0 72px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 80% 20%,rgba(124,156,255,.18),transparent 70%),
+  radial-gradient(500px 300px at 10% 90%,rgba(79,209,197,.14),transparent 70%);pointer-events:none}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);margin:8px 0 6px;line-height:1.1}
+.role{font-size:1.3rem;color:var(--accent2);margin:0 0 18px;font-weight:600}
+.lead{max-width:680px;color:var(--muted);font-size:1.08rem}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#06221f}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:1.8rem;color:var(--text)}
+.stat span{color:var(--muted);font-size:.88rem}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 28px}
+h2 small{display:block;color:var(--accent);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card .meta{color:var(--accent2);font-size:.85rem;margin-bottom:12px}
+.card p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.card ul{color:var(--muted);font-size:.93rem;padding-left:18px;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.cty{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:2px 9px 2px 6px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);margin-left:10px;vertical-align:middle}
+.cty svg{height:11px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.tag{font-size:.75rem;padding:3px 9px;border-radius:999px;background:rgba(79,209,197,.1);color:var(--accent);border:1px solid rgba(79,209,197,.25)}
+.timeline{border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 26px 24px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job h3{margin:0;font-size:1.05rem}
+.job .when{color:var(--muted);font-size:.85rem}
+.job p{color:var(--muted);margin:6px 0 0;font-size:.93rem}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill h3{font-size:.95rem;margin:0 0 10px;color:var(--accent2)}
+.contact{text-align:center}
+.contact p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  nav ul{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards,.skills{grid-template-columns:1fr}
+  header{padding:64px 0 48px}
+}
+</style>
+<style>
+nav ul a.active{color:var(--text);font-weight:600}
+.todo{background:rgba(255,200,60,.18);color:#ffd66b;border:1px dashed rgba(255,200,60,.6);border-radius:4px;padding:0 4px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 14px}
+.step{font-size:.8rem;padding:5px 10px;border-radius:8px;background:rgba(124,156,255,.1);border:1px solid rgba(124,156,255,.3);color:var(--text)}
+.arrow{color:var(--accent2);font-size:.9rem}
+.card.wide{grid-column:1/-1}
+.practices{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.practice{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
+.practice h3{margin:0 0 6px;font-size:1rem}
+.practice p{margin:0;color:var(--muted);font-size:.93rem}
+.year{color:var(--accent);font-weight:700;font-size:.85rem}
+@media (max-width:760px){.practices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html">VA</a>
+  <ul>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a class="active" href="ai.html">AI</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">AI-assisted engineering</div>
+  <h1>Building with AI, not just using it</h1>
+  <p class="lead">I've used AI in my day-to-day development since 2023, moving from chat assistants to coding agents, spec-driven workflows and custom AI tools built into Unity and Unreal. These are the tools and workflows I've built, and the habits I use to keep AI output production-quality.</p>
+  <div class="stats">
+    <div class="stat"><b>2023</b><span>using AI tools for development</span></div>
+    <div class="stat"><b>5 days</b><span>to build 4 complex UI screens, vs 1–2 months by hand</span></div>
+    <div class="stat"><b>250+</b><span>voice-over clips produced in half a day</span></div>
+    <div class="stat"><b>45+</b><span>tools across my Unity &amp; Unreal MCP servers</span></div>
+  </div>
+</div></header>
+
+<section id="ai-projects"><div class="wrap">
+  <h2><small>What I've built</small>AI-powered tools &amp; workflows</h2>
+  <div class="cards">
+
+    <div class="card wide">
+      <h3>Image-to-UI Unreal Plugin</h3>
+      <div class="meta">Boeing · Next-gen VR maintenance trainer · 2026</div>
+      <p>An Unreal Engine plugin that turns a reference image of a screen into a working widget-based UI. Claude converts the image into a JSON UI schema, and the plugin builds Unreal widgets from it.</p>
+      <div class="flow"><span class="step">Reference image</span><span class="arrow">→</span><span class="step">LLM + rules &amp; hierarchy</span><span class="arrow">→</span><span class="step">JSON UI schema</span><span class="arrow">→</span><span class="step">Unreal widgets</span></div>
+      <ul>
+        <li>Follows rules and a widget hierarchy given with the prompt</li>
+        <li>Reuses existing widget parts and plugs into the project's UI framework for input and logic, so generated screens behave like hand-built ones</li>
+        <li>Built in 2 weeks, then used it to create 4 aircraft maintenance panel screens (2 of them complex, with nested tabs and multiple pop-ups) in <b>5 days instead of the 1–2 months</b> they'd take by hand</li>
+        <li>Now the standard way to build all new UI on the project: documented for the team, presented to it (and well received), and part of how I onboard new developers</li>
+      </ul>
+      <div class="tags"><span class="tag">Unreal Engine</span><span class="tag">Claude</span><span class="tag">LLM vision</span><span class="tag">JSON schema</span><span class="tag">UMG widgets</span><span class="tag">Editor plugin</span></div>
+    </div>
+
+    <div class="card wide">
+      <h3>AI-Assisted Performance Optimization</h3>
+      <div class="meta">Boeing · Maintenance training simulator · Unity 6 upgrade · 2025 – 2026</div>
+      <p>AI was central to taking a 10-year-old Unity simulator from 10–30 FPS to a steady 60 FPS, and to delivering the upgrade in 6 months against a 12-month estimate.</p>
+      <div class="flow"><span class="step">Unity performance logs</span><span class="arrow">→</span><span class="step">AI finds bottlenecks</span><span class="arrow">→</span><span class="step">Ideate &amp; compare fixes</span><span class="arrow">→</span><span class="step">Editor scripts automate the work</span></div>
+      <ul>
+        <li>Used AI to scan Unity performance logs and pinpoint bottlenecks far faster than reading them manually</li>
+        <li>Worked through candidate solutions with AI to pick the best fix for each problem before implementing it</li>
+        <li>Automated labour-intensive project changes by having AI help write Unity editor scripts, turning days of repetitive manual work into one-click tools:
+          <ul>
+            <li>Batch-updated texture import settings across the whole project</li>
+            <li>Swapped a legacy component for its newer replacement project-wide, copying the required values from old to new</li>
+            <li>Found and fixed TextMesh Pro issues automatically</li>
+            <li>Found and fixed shader issues automatically</li>
+          </ul>
+        </li>
+        <li>Results: <b>300% faster</b> in heavy scenes, <b>~20% smaller</b> application, and delivered in <b>half the estimated time</b></li>
+      </ul>
+      <div class="tags"><span class="tag">Unity 6</span><span class="tag">Profiling</span><span class="tag">AI-assisted analysis</span><span class="tag">Editor scripting</span><span class="tag">TextMesh Pro</span><span class="tag">Shaders</span><span class="tag">C#</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Automated Voice-Over Pipeline</h3>
+      <div class="meta">Boeing · Next-gen VR maintenance trainer · 2026</div>
+      <p>Narration for every training step, produced in batches, not recorded one at a time.</p>
+      <div class="flow"><span class="step">Batch TTS</span><span class="arrow">→</span><span class="step">Vosk speech-to-text</span><span class="arrow">→</span><span class="step">Split by JSON reference</span><span class="arrow">→</span><span class="step">Per-step VO files</span></div>
+      <ul>
+        <li>Generated voice-overs in batches with ChatGPT text-to-speech</li>
+        <li>Transcribed the audio locally with the Vosk speech-to-text model, then Python scripts matched it to a JSON step reference and cut it into individual VO files</li>
+        <li>Output plugs straight into the app to narrate training steps</li>
+        <li>Built in 2 days; produced <b>250+ voice-overs in half a day</b>, work that would have taken about a month by hand</li>
+      </ul>
+      <div class="tags"><span class="tag">Text-to-speech</span><span class="tag">Vosk</span><span class="tag">Python</span><span class="tag">Automation</span></div>
+    </div>
+
+    <div class="card wide">
+      <h3>MCP Servers for Unity &amp; Unreal</h3>
+      <div class="meta">Boeing · 2026</div>
+      <p>Two custom Model Context Protocol servers, one per engine, that let AI coding agents understand and work inside real Unity and Unreal projects. Built in-house, because company policy doesn't allow third-party MCP servers from the internet.</p>
+      <ul>
+        <li><b>Unreal (~25 tools):</b> actor and scene inspection; Blueprint analysis, event-graph summaries, hierarchy, interface and component inspection; asset search and inspection, data-table edits and asset creation; widget build, inspect and modify; gameplay-framework and state inspection, project context and logs</li>
+        <li><b>Unity (~23 tools):</b> scene hierarchy, GameObject and component queries, asset search, listing and dependency tracing, UI canvas tree, project settings, editor state and console logs; create, edit, instantiate and save GameObjects and prefabs; run and validate unit tests, profiler snapshots and builds</li>
+        <li>I defined which capabilities each server exposes and when the agent should use them, then built them with AI assistance</li>
+        <li>The agent can propose changes, but <b>every change needs my approval</b> before it's applied</li>
+      </ul>
+      <div class="tags"><span class="tag">MCP</span><span class="tag">Unity</span><span class="tag">Unreal Engine</span><span class="tag">Agent tooling</span><span class="tag">Human-in-the-loop</span></div>
+    </div>
+
+    <div class="card wide">
+      <h3>RAG Document Assistant (prototype)</h3>
+      <div class="meta">KognitivSpark</div>
+      <p>A proof of concept that answers questions from a client's PDF manuals and shows the exact source page, so users can check the answer themselves.</p>
+      <ul>
+        <li>Speech-to-prompt input for hands-free use</li>
+        <li>Retrieval over PDF content, with the answer linked to its source page</li>
+      </ul>
+      <div class="tags"><span class="tag">RAG</span><span class="tag">Copilot</span><span class="tag">PDF retrieval</span><span class="tag">Speech input</span></div>
+    </div>
+
+    
+
+  </div>
+</div></section>
+
+<section id="practices"><div class="wrap">
+  <h2><small>How I work</small>Keeping AI output production-ready</h2>
+  <div class="practices">
+    <div class="practice"><h3>Spec-driven development</h3><p>I start from a written spec (requirements, design, tasks) so the agent builds the right thing the first time, and every change traces back to a requirement.</p></div>
+    <div class="practice"><h3>Steering files</h3><p>Project rules that make the agent check its own reasoning instead of assuming, ask me when it's unsure, and stop and lay out the options when it's stuck in a loop, instead of guessing again.</p></div>
+    <div class="practice"><h3>Verify, don't trust</h3><p>I review AI output for unsupported assumptions and check it against the codebase and engine documentation before anything ships.</p></div>
+    <div class="practice"><h3>Human approval on every change</h3><p>Agents can inspect projects freely, but anything that changes a scene, asset or build goes through my review and approval first.</p></div>
+    <div class="practice"><h3>Delegate what's faster by hand</h3><p>My steering rules tell the agent to hand a task back to me when I can finish it faster myself. For example, some Unreal Blueprint edits are slow and token-heavy for AI but take me a few minutes.</p></div>
+    <div class="practice"><h3>Token-mindful by design</h3><p>A dedicated steering file keeps token use lean. Instead of doing repetitive work itself, the agent writes reusable Python tools that do it, so the next run costs almost nothing.</p></div>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <h2><small>Journey</small>How my AI toolkit evolved</h2>
+  <div class="timeline">
+    <div class="job"><span class="year">2023</span><h3>Chat assistants</h3><p>ChatGPT (free tier) and Bing Chat for research, debugging and boilerplate.</p></div>
+    <div class="job"><span class="year">Late 2023 – 2025</span><h3>GitHub Copilot in Visual Studio · KognitivSpark</h3><p>Daily in-IDE code completion and chat across the Unity and C# codebase, plus Copilot Vision and the RAG prototype.</p></div>
+    <div class="job"><span class="year">2025</span><h3>Company AI assistant · Boeing</h3><p>An internal, company-approved AI assistant for code analysis and planning during the Unity 6 upgrade.</p></div>
+    <div class="job"><span class="year">2026</span><h3>Agents, specs &amp; MCP · Boeing</h3><p>Kiro, Claude and Codex from April 2026, with Claude as my go-to: spec-driven development, steering files, custom MCP servers and AI-powered Unreal tools.</p></div>
+  </div>
+</div></section>
+
+<section id="ai-skills"><div class="wrap">
+  <h2><small>Toolbox</small>AI tools &amp; techniques</h2>
+  <div class="skills">
+    <div class="skill"><h3>Coding agents &amp; assistants</h3><div class="tags"><span class="tag">Claude</span><span class="tag">Kiro</span><span class="tag">Codex</span><span class="tag">GitHub Copilot</span><span class="tag">ChatGPT</span></div></div>
+    <div class="skill"><h3>Techniques</h3><div class="tags"><span class="tag">Spec-driven development</span><span class="tag">Steering files</span><span class="tag">Prompt engineering</span><span class="tag">AI output verification</span><span class="tag">Agentic workflows</span></div></div>
+    <div class="skill"><h3>Building with AI</h3><div class="tags"><span class="tag">MCP server design</span><span class="tag">RAG</span><span class="tag">OpenAI APIs</span><span class="tag">LLM vision</span><span class="tag">Text-to-speech</span><span class="tag">Local AI models</span><span class="tag">Python automation</span></div></div>
+  </div>
+</div></section>
+
+<footer>© 2026 Vinod Asokan · <a href="index.html">Back to main page</a></footer>
+</body>
+</html>
