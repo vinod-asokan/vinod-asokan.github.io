@@ -30,6 +30,8 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;height:5
 nav .logo{font-weight:700;letter-spacing:.5px;color:var(--text)}
 nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
 nav ul a{color:var(--muted);font-size:.92rem}
+nav ul a.ai-link{color:var(--accent);font-weight:600}
+nav ul a.ai-link::before{content:"✦ "}
 nav ul a:hover{color:var(--text);text-decoration:none}
 header{padding:96px 0 72px;position:relative;overflow:hidden}
 header::before{content:"";position:absolute;inset:0;background:
@@ -73,7 +75,8 @@ h2 small{display:block;color:var(--accent);font-size:.78rem;letter-spacing:2px;t
 .contact p{color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;border-top:1px solid var(--line)}
 @media (max-width:760px){
-  nav ul{display:none}
+  nav ul li{display:none}
+  nav ul li:first-child{display:block}
   .stats{grid-template-columns:repeat(2,1fr)}
   .cards,.skills{grid-template-columns:1fr}
   header{padding:64px 0 48px}
@@ -85,10 +88,10 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;bord
 <nav><div class="wrap">
   <a class="logo" href="#">VA</a>
   <ul>
+    <li><a class="ai-link" href="ai.html">AI</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
-    <li><a href="ai.html">AI</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
 </div></nav>
@@ -101,7 +104,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;bord
   <div class="cta">
     <a class="btn primary" href="#projects">View projects</a>
     <a class="btn" href="Vinod_Asokan_Resume.pdf" target="_blank" rel="noopener">Download resume</a>
-    <a class="btn" href="ai.html">AI work</a>
+    <a class="btn" href="ai.html">✦ AI work</a>
     <a class="btn" href="https://www.linkedin.com/in/vinod-asokan-797a5735" target="_blank" rel="noopener">LinkedIn</a>
   </div>
   <div class="stats">
