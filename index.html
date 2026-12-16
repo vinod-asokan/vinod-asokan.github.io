@@ -62,6 +62,7 @@ h2 small{display:block;color:var(--accent);font-size:.78rem;letter-spacing:2px;t
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .cty{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:2px 9px 2px 6px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);margin-left:10px;vertical-align:middle}
 .cty svg{height:11px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.card .links{margin-top:14px;font-size:.9rem;font-weight:600}
 .tag{font-size:.75rem;padding:3px 9px;border-radius:999px;background:rgba(79,209,197,.1);color:var(--accent);border:1px solid rgba(79,209,197,.25)}
 .timeline{border-left:2px solid var(--line);margin-left:6px}
 .job{position:relative;padding:0 0 26px 24px}
@@ -90,6 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;bord
   <ul>
     <li><a class="ai-link" href="ai.html">AI</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#personal">Personal projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -167,6 +169,27 @@ footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;bord
         <li>Queen Elizabeth Scholarship recipient; graduated with a 4.0 GPA</li>
       </ul>
       <div class="tags"><span class="tag">HCI</span><span class="tag">Mobile AR</span><span class="tag">ARCore</span><span class="tag">HoloLens</span><span class="tag">Research</span></div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="personal"><div class="wrap">
+  <h2><small>Side projects</small>Personal projects</h2>
+  <div class="cards">
+
+    <div class="card">
+      <h3>ICICI Statement Reader</h3>
+      <div class="meta">Personal finance tool · 2026</div>
+      <p>A private spending dashboard that reads ICICI Bank savings and credit card statement PDFs. Everything runs on your own PC: statements are parsed in the browser and stored in IndexedDB, and a Content-Security-Policy blocks the page from connecting anywhere.</p>
+      <ul>
+        <li>Imports savings e-statements, netbanking downloads and credit card statements (including the scrambled-amount card format), skipping duplicates across formats</li>
+        <li>Auto-categorises spending with whole-word rules, plus a keyboard-driven review queue grouped by payee that remembers your choices</li>
+        <li>Detects subscriptions and regular payments, and flags unusual spending such as large one-offs, new payees and possible duplicates</li>
+        <li>Optional Gmail fetcher downloads new statement emails automatically, with credentials kept in the Windows Credential Manager</li>
+      </ul>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">PDF.js</span><span class="tag">Chart.js</span><span class="tag">IndexedDB</span><span class="tag">Python</span><span class="tag">Privacy-first</span></div>
+      <div class="links"><a href="https://github.com/vinod-asokan/icici-statement-reader" target="_blank" rel="noopener">View on GitHub →</a></div>
     </div>
 
   </div>
