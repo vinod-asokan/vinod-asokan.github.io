@@ -76,7 +76,7 @@ h2 small{display:block;color:var(--accent);font-size:.78rem;letter-spacing:2px;t
 footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;border-top:1px solid var(--line)}
 @media (max-width:760px){
   nav ul li{display:none}
-  nav ul li:first-child{display:block}
+  nav ul li:first-child,nav ul li.show-mobile{display:block}
   .stats{grid-template-columns:repeat(2,1fr)}
   .cards,.skills{grid-template-columns:1fr}
   header{padding:64px 0 48px}
@@ -123,6 +123,7 @@ nav ul a.active{color:var(--text);font-weight:600}
   <ul>
     <li><a class="ai-link active" href="ai.html">AI</a></li>
     <li><a href="index.html#projects">Projects</a></li>
+    <li class="show-mobile"><a href="personal.html">Personal projects</a></li>
     <li><a href="index.html#experience">Experience</a></li>
     <li><a href="index.html#skills">Skills</a></li>
     <li><a href="index.html#contact">Contact</a></li>

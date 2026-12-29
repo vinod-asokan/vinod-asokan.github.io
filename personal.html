@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark light">
+<script>
+(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+if(t!=='light'&&t!=='dark'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark'}
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Projects — Vinod Asokan</title>
+<meta name="description" content="Personal projects by Vinod Asokan: a photo-to-3D pipeline, a chat app with local AI personas and a private bank statement reader. Built with the help of AI tools, with source on GitHub.">
+<meta property="og:title" content="Personal Projects — Vinod Asokan">
+<meta property="og:image" content="https://vinod-asokan.github.io/og-image.png">
+<style>
+:root{
+  --bg:#0b0f17; --panel:#121826; --line:#1f2a3d; --text:#e6ebf3; --muted:#9aa6b8;
+  --accent:#4fd1c5; --accent2:#7c9cff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(11,15,23,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .logo{font-weight:700;letter-spacing:.5px;color:var(--text)}
+nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+nav ul a{color:var(--muted);font-size:.92rem}
+nav ul a.ai-link{color:var(--accent);font-weight:600}
+nav ul a.ai-link::before{content:"✦ "}
+nav ul a:hover{color:var(--text);text-decoration:none}
+header{padding:96px 0 72px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 80% 20%,rgba(124,156,255,.18),transparent 70%),
+  radial-gradient(500px 300px at 10% 90%,rgba(79,209,197,.14),transparent 70%);pointer-events:none}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);margin:8px 0 6px;line-height:1.1}
+.role{font-size:1.3rem;color:var(--accent2);margin:0 0 18px;font-weight:600}
+.lead{max-width:680px;color:var(--muted);font-size:1.08rem}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;font-weight:600;font-size:.95rem;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#06221f}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:1.8rem;color:var(--text)}
+.stat span{color:var(--muted);font-size:.88rem}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 28px}
+h2 small{display:block;color:var(--accent);font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h3{margin:0 0 4px;font-size:1.15rem}
+.card .meta{color:var(--accent2);font-size:.85rem;margin-bottom:12px}
+.card p{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.card ul{color:var(--muted);font-size:.93rem;padding-left:18px;margin:0 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.cty{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;padding:2px 9px 2px 6px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);margin-left:10px;vertical-align:middle}
+.cty svg{height:11px;width:auto;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+.tag{font-size:.75rem;padding:3px 9px;border-radius:999px;background:rgba(79,209,197,.1);color:var(--accent);border:1px solid rgba(79,209,197,.25)}
+.timeline{border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 26px 24px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.job h3{margin:0;font-size:1.05rem}
+.job .when{color:var(--muted);font-size:.85rem}
+.job p{color:var(--muted);margin:6px 0 0;font-size:.93rem}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill h3{font-size:.95rem;margin:0 0 10px;color:var(--accent2)}
+.contact{text-align:center}
+.contact p{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  nav ul li{display:none}
+  nav ul li:first-child,nav ul li.show-mobile{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cards,.skills{grid-template-columns:1fr}
+  header{padding:64px 0 48px}
+}
+
+html[data-theme="light"]{--bg:#f7f9fc;--panel:#ffffff;--line:#dde3ec;--text:#172033;--muted:#556275;--accent:#0d9488;--accent2:#4058d6}
+html[data-theme="light"] nav{background:rgba(247,249,252,.88)}
+html[data-theme="light"] header::before{opacity:.55}
+html[data-theme="light"] .btn.primary{color:#fff}
+html[data-theme="light"] .tag{background:rgba(13,148,136,.08);border-color:rgba(13,148,136,.3)}
+html[data-theme="light"] .cty{background:rgba(23,32,51,.04)}
+html[data-theme="light"] .cty svg{box-shadow:0 0 0 1px rgba(23,32,51,.18)}
+html[data-theme="light"] .step{background:rgba(64,88,214,.07);border-color:rgba(64,88,214,.28)}
+html[data-theme="light"] .card:hover{box-shadow:0 6px 20px rgba(23,32,51,.08)}
+body{transition:background-color .2s,color .2s}
+.nav-right{display:flex;align-items:center;gap:22px}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.theme-toggle:hover{color:var(--text);border-color:var(--accent)}
+.theme-toggle svg{width:17px;height:17px}
+.theme-toggle .sun{display:none}
+html[data-theme="light"] .theme-toggle .sun{display:block}
+html[data-theme="light"] .theme-toggle .moon{display:none}
+</style>
+<style>
+nav ul a.active{color:var(--text);font-weight:600}
+.todo{background:rgba(255,200,60,.18);color:#ffd66b;border:1px dashed rgba(255,200,60,.6);border-radius:4px;padding:0 4px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 14px}
+.step{font-size:.8rem;padding:5px 10px;border-radius:8px;background:rgba(124,156,255,.1);border:1px solid rgba(124,156,255,.3);color:var(--text)}
+.arrow{color:var(--accent2);font-size:.9rem}
+.card.wide{grid-column:1/-1}
+.practices{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.practice{border-left:3px solid var(--accent);padding:4px 0 4px 16px}
+.practice h3{margin:0 0 6px;font-size:1rem}
+.practice p{margin:0;color:var(--muted);font-size:.93rem}
+.year{color:var(--accent);font-weight:700;font-size:.85rem}
+@media (max-width:760px){.practices{grid-template-columns:1fr}}
+.shot{display:block;margin:0 0 16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.cap{color:var(--muted);font-size:.82rem;margin:-8px 0 16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.card .src{margin:18px 0 0}
+.card .btn{font-size:.88rem;padding:8px 16px}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html">VA</a>
+  <div class="nav-right">
+  <ul>
+    <li><a class="ai-link" href="ai.html">AI</a></li>
+    <li><a href="index.html#projects">Projects</a></li>
+    <li class="show-mobile"><a class="active" href="personal.html">Personal projects</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle light / dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="eyebrow">Personal projects</div>
+  <h1>What I build on my own time</h1>
+  <p class="lead">Three apps with one idea in common: everything runs on your own computer. No accounts, no cloud AI, and your data stays with you. I built them with the help of AI tools, and the source for all of them is on GitHub.</p>
+</div></header>
+
+<section id="personal-projects"><div class="wrap">
+  <h2><small>Source on GitHub</small>Projects</h2>
+  <div class="cards">
+
+    <div class="card wide">
+      <h3>Image to 3D</h3>
+      <div class="meta">Photogrammetry and AI · December 2026</div>
+      <a class="shot" href="images/image-to-3d.jpg" target="_blank" rel="noopener"><img src="images/image-to-3d.jpg" width="1600" height="552" loading="lazy" alt="A test cabinet shown three ways: an input photo, the rebuilt 3D model with colours, and its shape alone"></a>
+      <p class="cap">Input photo, the model rebuilt from 73 photos, and its shape alone.</p>
+      <p>Two local web apps. One turns overlapping photos of an object into a textured 3D model. The other renders those photos from an existing 3D model, at exactly known camera positions, so every result can be measured against the original.</p>
+      <div class="flow"><span class="step">Photos from all sides</span><span class="arrow">→</span><span class="step">COLMAP + OpenMVS</span><span class="arrow">→</span><span class="step">Mesh clean-up</span><span class="arrow">→</span><span class="step">Textured GLB + normal map</span></div>
+      <ul>
+        <li>Average error of <b>0.04% to 0.41%</b> of the object’s longest side across four test models, in 6 to 9 minutes each. Tested on rendered photos; real-world photos are the next step</li>
+        <li>Runs on a laptop GPU with 8 GB of memory: a job queue runs one GPU job at a time, each in its own process, and stopped builds pick up where they left off</li>
+        <li>Also makes depth and normal maps for every photo, plus an optional quick AI draft from two to four photos</li>
+        <li>Side-by-side 3D viewer for comparing results</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">COLMAP</span><span class="tag">OpenMVS</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span></div>
+      <p class="src"><a class="btn" href="https://github.com/vinod-asokan/ImageTo3D" target="_blank" rel="noopener" aria-label="Image to 3D source code on GitHub">View on GitHub</a></p>
+    </div>
+
+    <div class="card wide"><div class="split">
+      <div>
+        <a class="shot" href="images/persona-chat.jpg" target="_blank" rel="noopener"><img src="images/persona-chat.jpg" width="1211" height="908" loading="lazy" alt="Persona Chat: a conversation with the persona Maya, a picture she sent, and a panel listing what she remembers"></a>
+      </div>
+      <div>
+      <h3>Persona Chat</h3>
+      <div class="meta">Local LLM app · December 2026</div>
+      <p>Chat with AI personas that run entirely on your own machine. Each has its own personality, home and long-term memory, and can send pictures.</p>
+      <ul>
+        <li>Memory you can see and edit: facts are extracted as structured JSON and kept separate for each persona</li>
+        <li>Got reliable memory from a small 8B model by asking for people and other facts separately, which fixed every miss in a 60-case check</li>
+        <li>Fits a chat model and an image model on one 8 GB graphics card by having them take turns</li>
+        <li>Image requests are checked before drawing, and pictures again before they’re shown</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLite</span><span class="tag">Ollama</span><span class="tag">Llama 3.1</span><span class="tag">Stable Diffusion XL</span><span class="tag">ComfyUI</span><span class="tag">ONNX</span></div>
+      <p class="src"><a class="btn" href="https://github.com/vinod-asokan/persona-chat" target="_blank" rel="noopener" aria-label="Persona Chat source code on GitHub">View on GitHub</a></p>
+      </div>
+    </div></div>
+
+    <div class="card wide"><div class="split">
+      <div>
+        <a class="shot" href="images/statement-reader.jpg" target="_blank" rel="noopener"><img src="images/statement-reader.jpg" width="1400" height="854" loading="lazy" alt="Statement reader dashboard with totals, spending by category and a cash flow chart, filled with made-up sample data"></a>
+        <p class="cap">Shown with made-up sample data.</p>
+      </div>
+      <div>
+      <h3>ICICI Statement Reader</h3>
+      <div class="meta">Private finance dashboard · December 2026</div>
+      <p>Turns ICICI Bank account and credit card statement PDFs into a clear picture of where the money goes, without the statements leaving the PC.</p>
+      <ul>
+        <li>Parses several statement layouts in the browser and skips duplicates across them</li>
+        <li>Learns a payee’s category once, then applies it to future payments</li>
+        <li>Spots regular payments, price changes, missed payments and unusual spending</li>
+        <li>Private by design: a content security policy blocks outside connections from the page, and backups are encrypted with AES-GCM</li>
+      </ul>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">PDF.js</span><span class="tag">Chart.js</span><span class="tag">IndexedDB</span><span class="tag">Web Crypto</span><span class="tag">Python</span></div>
+      <p class="src"><a class="btn" href="https://github.com/vinod-asokan/icici-statement-reader" target="_blank" rel="noopener" aria-label="ICICI Statement Reader source code on GitHub">View on GitHub</a></p>
+      <p class="cap" style="margin:14px 0 0">Not affiliated with ICICI Bank.</p>
+      </div>
+    </div></div>
+
+  </div>
+</div></section>
+
+<footer>© 2026 Vinod Asokan · <a href="index.html">Back to main page</a></footer>
+<script>
+document.querySelector('.theme-toggle').addEventListener('click',function(){
+  var r=document.documentElement, t=r.getAttribute('data-theme')==='light'?'dark':'light';
+  r.setAttribute('data-theme',t);
+  try{localStorage.setItem('theme',t)}catch(e){}
+});
+</script>
+</body>
+</html>
