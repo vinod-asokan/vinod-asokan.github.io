@@ -11,7 +11,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Projects — Vinod Asokan</title>
-<meta name="description" content="Personal projects by Vinod Asokan: a photo-to-3D pipeline, a chat app with local AI personas and a private bank statement reader. Built with the help of AI tools, with source on GitHub.">
+<meta name="description" content="Personal projects by Vinod Asokan: a photo-to-3D pipeline, a multi-agent PDF question-answering app, a chat app with local AI personas and a private bank statement reader. Built with the help of AI tools, with source on GitHub.">
 <meta property="og:title" content="Personal Projects — Vinod Asokan">
 <meta property="og:image" content="https://vinod-asokan.github.io/og-image.png">
 <style>
@@ -145,7 +145,7 @@ nav ul a.active{color:var(--text);font-weight:600}
 <header><div class="wrap">
   <div class="eyebrow">Personal projects</div>
   <h1>What I build on my own time</h1>
-  <p class="lead">Three apps with one idea in common: everything runs on your own computer. No accounts, no cloud AI, and your data stays with you. I built them with the help of AI tools, and the source for all of them is on GitHub.</p>
+  <p class="lead">Four apps with one idea in common: everything runs on your own computer. No accounts, no cloud AI, and your data stays with you. I built them with the help of AI tools, and the source for all of them is on GitHub.</p>
 </div></header>
 
 <section id="personal-projects"><div class="wrap">
@@ -168,6 +168,26 @@ nav ul a.active{color:var(--text);font-weight:600}
       <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PyTorch</span><span class="tag">COLMAP</span><span class="tag">OpenMVS</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span></div>
       <p class="src"><a class="btn" href="https://github.com/vinod-asokan/ImageTo3D" target="_blank" rel="noopener" aria-label="Image to 3D source code on GitHub">View on GitHub</a></p>
     </div>
+
+    <div class="card wide"><div class="split">
+      <div>
+        <a class="shot" href="images/fastrag.jpg" target="_blank" rel="noopener"><img src="images/fastrag.jpg" width="1360" height="860" loading="lazy" alt="FastRAG comparing the lengths of two boats, with page references beside each answer and a panel showing what each agent did"></a>
+        <p class="cap">Each answer links to its page, and the side panel shows what every agent did.</p>
+      </div>
+      <div>
+      <h3>FastRAG</h3>
+      <div class="meta">Multi-agent RAG proof of concept · December 2026</div>
+      <p>Ask questions about your PDFs and get answers with the file and page they came from, using small language models on your own computer.</p>
+      <ul>
+        <li>Four agents per question: one screens it, one gathers evidence, one writes the answer, and one removes any claim it can’t confirm on the page</li>
+        <li>Hybrid search merges keyword and vector results, and page references come from the database, so the model can’t make them up</li>
+        <li>Reads scanned pages, tables and text in pictures, across up to 500 pages at once</li>
+        <li>Passed <b>49 of 56</b> questions with a 2B model and <b>50 of 56</b> with a 4B model in a repeatable test on five sample PDFs, typically in 2.6 to 3.7 seconds on a laptop GPU</li>
+      </ul>
+      <div class="tags"><span class="tag">C#</span><span class="tag">.NET 10</span><span class="tag">Blazor</span><span class="tag">RAG</span><span class="tag">AI agents</span><span class="tag">Ollama</span><span class="tag">Qwen3.5</span><span class="tag">Qdrant</span><span class="tag">SQLite</span><span class="tag">OCR</span></div>
+      <p class="src"><a class="btn" href="https://github.com/vinod-asokan/FastRAG" target="_blank" rel="noopener" aria-label="FastRAG source code on GitHub">View on GitHub</a> <a class="btn" href="https://github.com/vinod-asokan/FastRAG/blob/main/docs/technical-design.pdf" target="_blank" rel="noopener" aria-label="FastRAG technical design PDF">Technical design</a></p>
+      </div>
+    </div></div>
 
     <div class="card wide"><div class="split">
       <div>
